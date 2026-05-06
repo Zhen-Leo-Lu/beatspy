@@ -1,0 +1,32 @@
+[project]
+name = "beatspy"
+version = "0.2.0"
+description = "S&P 500 factor scoring and backtesting platform — beat the index"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+  "pandas>=2.0.0",
+  "lxml>=5.0.0",
+  "numpy>=1.24.0",
+  "yfinance>=0.2.40",
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+  "streamlit>=1.28.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+beatspy = "beatspy.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["beatspy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
